@@ -23,12 +23,15 @@
 		accent: string;
 		detailed: boolean;
 		canEdit: boolean;
+		/** Workspace admin: rename / delete / reorder this column. */
+		canManageBoard: boolean;
 		onopencard: (cardId: string) => void;
 		ondragstart: (cardId: string, listId: string) => void;
 		ondrop: (cardId: string, listId: string, cards: BoardCard[]) => void;
 	}
 
-	let { list, accent, detailed, canEdit, onopencard, ondragstart, ondrop }: Props = $props();
+	let { list, accent, detailed, canEdit, canManageBoard, onopencard, ondragstart, ondrop }: Props =
+		$props();
 
 	let renaming = $state(false);
 	let nameDraft = $state('');
@@ -51,7 +54,7 @@
 	}
 
 	function startRename() {
-		if (!canEdit) return;
+		if (!canManageBoard) return;
 		nameDraft = list.name;
 		renaming = true;
 	}
@@ -119,7 +122,7 @@
 >
 	<span class="h-1 shrink-0" style:background-color={accent}></span>
 	<header class="flex items-center gap-1.5 px-3 pb-2 pt-2.5">
-		{#if canEdit}
+		{#if canManageBoard}
 			<span
 				use:dragHandle
 				class="-ml-1 cursor-grab rounded p-0.5 text-slate-400 dark:text-slate-500 hover:bg-slate-300/50 dark:hover:bg-slate-700/50 hover:text-slate-600 dark:hover:text-slate-200"
@@ -139,11 +142,11 @@
 		{:else}
 			<button
 				type="button"
-				class="min-w-0 flex-1 truncate text-left text-sm font-semibold text-slate-800 dark:text-slate-100 {canEdit
+				class="min-w-0 flex-1 truncate text-left text-sm font-semibold text-slate-800 dark:text-slate-100 {canManageBoard
 					? 'cursor-text'
 					: 'cursor-default'}"
-				disabled={!canEdit}
-				title={canEdit ? 'Rename column' : list.name}
+				disabled={!canManageBoard}
+				title={canManageBoard ? 'Rename column' : list.name}
 				onclick={startRename}>{list.name}</button
 			>
 		{/if}
@@ -151,7 +154,7 @@
 			class="rounded-full bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400 ring-1 ring-inset ring-slate-900/5 dark:ring-white/10"
 			>{list.cards.length}</span
 		>
-		{#if canEdit}
+		{#if canManageBoard}
 			<button
 				type="button"
 				class="icon-btn p-1 opacity-0 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400 focus-visible:opacity-100 group-hover/column:opacity-100"

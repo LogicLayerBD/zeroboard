@@ -93,7 +93,7 @@ pub async fn create_label(
     let Json(body) = body?;
     let name = validate_label_name(&body.name)?;
     let color = validate_color(&body.color)?;
-    require_board_role(&state, &board_id, &auth_user.id, WorkspaceRole::Member).await?;
+    require_board_role(&state, &board_id, &auth_user.id, WorkspaceRole::Admin).await?;
     let label = labels::create(&state, &board_id, &name, &color).await?;
     Ok((StatusCode::CREATED, Json(label)))
 }
@@ -111,7 +111,7 @@ pub async fn update_label(
     }
     let name = body.name.as_deref().map(validate_label_name).transpose()?;
     let color = body.color.as_deref().map(validate_color).transpose()?;
-    require_label_role(&state, &label_id, &auth_user.id, WorkspaceRole::Member).await?;
+    require_label_role(&state, &label_id, &auth_user.id, WorkspaceRole::Admin).await?;
     let label = labels::update(&state, &label_id, name.as_deref(), color.as_deref()).await?;
     Ok(Json(label))
 }
@@ -122,7 +122,7 @@ pub async fn delete_label(
     Path(id): Path<String>,
 ) -> Result<impl IntoResponse, AppError> {
     let label_id = parse_id(&id, LABEL_ID_FIELD)?;
-    require_label_role(&state, &label_id, &auth_user.id, WorkspaceRole::Member).await?;
+    require_label_role(&state, &label_id, &auth_user.id, WorkspaceRole::Admin).await?;
     labels::delete(&state, &label_id).await?;
     Ok(StatusCode::NO_CONTENT)
 }
@@ -153,7 +153,7 @@ mod tests {
         let (status, label) =
             f.t.post(
                 &uri,
-                &f.member,
+                &f.admin,
                 json!({ "name": " Urgent ", "color": "#FF0000" }),
             )
             .await;
@@ -183,7 +183,7 @@ mod tests {
             json!({ "name": "x" }),
         ] {
             assert_eq!(
-                f.t.post(&uri, &f.member, bad).await.0,
+                f.t.post(&uri, &f.admin, bad).await.0,
                 StatusCode::BAD_REQUEST
             );
         }
@@ -191,12 +191,16 @@ mod tests {
         assert_eq!(
             f.t.post(
                 &uri,
-                &f.member,
+                &f.admin,
                 json!({ "name": "a".repeat(MAX_LABEL_NAME_CHARS), "color": "#fff" })
             )
             .await
             .0,
             StatusCode::CREATED
+        );
+        assert_eq!(
+            f.t.post(&uri, &f.member, valid.clone()).await.0,
+            StatusCode::FORBIDDEN
         );
         assert_eq!(
             f.t.post(&uri, &f.viewer, valid.clone()).await.0,
@@ -210,7 +214,7 @@ mod tests {
         assert_eq!(
             f.t.post(
                 &format!("/api/boards/{MISSING_ID}/labels"),
-                &f.member,
+                &f.admin,
                 valid
             )
             .await
@@ -227,35 +231,39 @@ mod tests {
         let (_, label) =
             f.t.post(
                 &format!("/api/boards/{}/labels", f.board_id),
-                &f.member,
+                &f.admin,
                 json!({ "name": "Bug", "color": "#ff0000" }),
             )
             .await;
         let uri = format!("/api/labels/{}", label["id"].as_str().unwrap());
 
         let (status, updated) =
-            f.t.patch(&uri, &f.member, json!({ "color": "#00FF00" }))
+            f.t.patch(&uri, &f.admin, json!({ "color": "#00FF00" }))
                 .await;
         assert_eq!(status, StatusCode::OK);
         assert_eq!(updated["name"], "Bug");
         assert_eq!(updated["color"], "#00ff00");
 
         let (status, updated) =
-            f.t.patch(&uri, &f.member, json!({ "name": "Defect" }))
+            f.t.patch(&uri, &f.admin, json!({ "name": "Defect" }))
                 .await;
         assert_eq!(status, StatusCode::OK);
         assert_eq!(updated["name"], "Defect");
         assert_eq!(updated["color"], "#00ff00");
 
         assert_eq!(
-            f.t.patch(&uri, &f.member, json!({})).await.0,
+            f.t.patch(&uri, &f.admin, json!({})).await.0,
             StatusCode::BAD_REQUEST
         );
         assert_eq!(
-            f.t.patch(&uri, &f.member, json!({ "color": "nope" }))
+            f.t.patch(&uri, &f.admin, json!({ "color": "nope" }))
                 .await
                 .0,
             StatusCode::BAD_REQUEST
+        );
+        assert_eq!(
+            f.t.patch(&uri, &f.member, json!({ "name": "M" })).await.0,
+            StatusCode::FORBIDDEN
         );
         assert_eq!(
             f.t.patch(&uri, &f.viewer, json!({ "name": "V" })).await.0,
@@ -264,7 +272,7 @@ mod tests {
         assert_eq!(
             f.t.patch(
                 &format!("/api/labels/{MISSING_ID}"),
-                &f.member,
+                &f.admin,
                 json!({ "name": "x" })
             )
             .await
@@ -281,7 +289,7 @@ mod tests {
         let (_, label) =
             f.t.post(
                 &format!("/api/boards/{}/labels", f.board_id),
-                &f.member,
+                &f.admin,
                 json!({ "name": "Bug", "color": "#ff0000" }),
             )
             .await;
@@ -289,7 +297,7 @@ mod tests {
         let (_, list) =
             f.t.post(
                 &format!("/api/boards/{}/lists", f.board_id),
-                &f.member,
+                &f.admin,
                 json!({ "name": "L" }),
             )
             .await;
@@ -314,7 +322,8 @@ mod tests {
         let uri = format!("/api/labels/{label_id}");
 
         assert_eq!(f.t.delete(&uri, &f.viewer).await.0, StatusCode::FORBIDDEN);
-        assert_eq!(f.t.delete(&uri, &f.member).await.0, StatusCode::NO_CONTENT);
+        assert_eq!(f.t.delete(&uri, &f.member).await.0, StatusCode::FORBIDDEN);
+        assert_eq!(f.t.delete(&uri, &f.admin).await.0, StatusCode::NO_CONTENT);
 
         let remaining = sqlx::query!(
             r#"SELECT COUNT(*) AS "count!: i64" FROM card_labels WHERE label_id = $1"#,
@@ -324,7 +333,7 @@ mod tests {
         .await
         .unwrap();
         assert_eq!(remaining.count, 0);
-        assert_eq!(f.t.delete(&uri, &f.member).await.0, StatusCode::NOT_FOUND);
+        assert_eq!(f.t.delete(&uri, &f.admin).await.0, StatusCode::NOT_FOUND);
 
         f.t.cleanup().await;
     }

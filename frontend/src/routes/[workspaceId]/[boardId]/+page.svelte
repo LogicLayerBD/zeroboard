@@ -41,6 +41,7 @@
 	const workspaceId = $derived(page.params.workspaceId);
 	const openCardId = $derived(page.url.searchParams.get(CARD_QUERY_PARAM));
 	const canEdit = $derived(hasRole($myRole, 'member'));
+	const canManageBoard = $derived($myRole === 'admin');
 	const isAdmin = $derived($myRole === 'admin');
 	const viewers = $derived($members.filter((m) => $activeUsers.includes(m.user_id)));
 
@@ -201,6 +202,7 @@
 				lists={$board.lists}
 				detailed={$cardDensity === 'detailed'}
 				{canEdit}
+				{canManageBoard}
 				onopencard={openCard}
 			/>
 		{:else}
@@ -210,5 +212,5 @@
 {/if}
 
 {#if openCardId}
-	<CardModal cardId={openCardId} {canEdit} onclose={closeCard} />
+	<CardModal cardId={openCardId} {canEdit} {canManageBoard} onclose={closeCard} />
 {/if}

@@ -24,10 +24,12 @@
 		lists: ListWithCards[];
 		detailed: boolean;
 		canEdit: boolean;
+		/** Workspace admin: create / rename / delete / reorder columns. */
+		canManageBoard: boolean;
 		onopencard: (cardId: string) => void;
 	}
 
-	let { lists, detailed, canEdit, onopencard }: Props = $props();
+	let { lists, detailed, canEdit, canManageBoard, onopencard }: Props = $props();
 
 	interface DragOrigin {
 		id: string;
@@ -107,7 +109,7 @@
 			items: lists,
 			type: 'list',
 			flipDurationMs: FLIP_DURATION_MS,
-			dragDisabled: !canEdit,
+			dragDisabled: !canManageBoard,
 			dropTargetStyle: {}
 		}}
 		onconsider={handleListConsider}
@@ -124,6 +126,7 @@
 					accent={columnAccent(index)}
 					{detailed}
 					{canEdit}
+					{canManageBoard}
 					{onopencard}
 					ondragstart={onCardDragStart}
 					ondrop={onCardDrop}
@@ -132,7 +135,7 @@
 		{/each}
 	</div>
 
-	{#if canEdit}
+	{#if canManageBoard}
 		<form
 			class="relative w-72 shrink-0 rounded-2xl border-2 border-dashed border-slate-300/80 dark:border-slate-700/80 bg-white/40 dark:bg-slate-900/40 p-2 transition focus-within:border-indigo-300 dark:focus-within:border-indigo-500 focus-within:bg-white/70 dark:focus-within:bg-slate-900/70 hover:border-slate-400/70 dark:hover:border-slate-600"
 			onsubmit={addList}

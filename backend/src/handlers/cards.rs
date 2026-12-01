@@ -187,7 +187,7 @@ pub async fn delete_card(
     Path(id): Path<String>,
 ) -> Result<impl IntoResponse, AppError> {
     let card_id = parse_id(&id, CARD_ID_FIELD)?;
-    require_card_role(&state, &card_id, &auth_user.id, WorkspaceRole::Member).await?;
+    require_card_role(&state, &card_id, &auth_user.id, WorkspaceRole::Admin).await?;
     cards::delete(&state, &card_id).await?;
     Ok(StatusCode::NO_CONTENT)
 }
@@ -308,7 +308,7 @@ mod tests {
         let (status, label) =
             f.t.post(
                 &format!("/api/boards/{board_id}/labels"),
-                &f.member,
+                &f.admin,
                 json!({ "name": name, "color": "#ff0000" }),
             )
             .await;
@@ -787,7 +787,8 @@ mod tests {
         let uri = format!("/api/cards/{id}");
 
         assert_eq!(f.t.delete(&uri, &f.viewer).await.0, StatusCode::FORBIDDEN);
-        assert_eq!(f.t.delete(&uri, &f.member).await.0, StatusCode::NO_CONTENT);
+        assert_eq!(f.t.delete(&uri, &f.member).await.0, StatusCode::FORBIDDEN);
+        assert_eq!(f.t.delete(&uri, &f.admin).await.0, StatusCode::NO_CONTENT);
 
         let counts = sqlx::query!(
             r#"SELECT
@@ -820,7 +821,7 @@ mod tests {
         assert_eq!(counts.activity, 3, "history survives card deletion");
         assert_eq!(counts.board_labels, 1, "board label is not deleted");
         assert!(!card_dir.exists());
-        assert_eq!(f.t.delete(&uri, &f.member).await.0, StatusCode::NOT_FOUND);
+        assert_eq!(f.t.delete(&uri, &f.admin).await.0, StatusCode::NOT_FOUND);
 
         f.t.cleanup().await;
     }

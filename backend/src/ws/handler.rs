@@ -886,7 +886,7 @@ mod tests {
         );
 
         let (status, _) =
-            f.t.delete(&format!("/api/cards/{card_id}"), &f.member)
+            f.t.delete(&format!("/api/cards/{card_id}"), &f.admin)
                 .await;
         assert_eq!(status, StatusCode::NO_CONTENT);
         assert_eq!(

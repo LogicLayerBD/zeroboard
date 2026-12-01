@@ -33,10 +33,12 @@
 	interface Props {
 		cardId: string;
 		canEdit: boolean;
+		/** Workspace admin: delete card; create / delete board labels. */
+		canManageBoard: boolean;
 		onclose: () => void;
 	}
 
-	let { cardId, canEdit, onclose }: Props = $props();
+	let { cardId, canEdit, canManageBoard, onclose }: Props = $props();
 
 	let details = $state<CardDetails | null>(null);
 	let titleDraft = $state('');
@@ -45,6 +47,9 @@
 
 	const boardCard = $derived(
 		$board?.lists.flatMap((l) => l.cards).find((c) => c.id === cardId) ?? null
+	);
+	const creator = $derived(
+		details ? ($members.find((m) => m.user_id === details!.created_by) ?? null) : null
 	);
 	$effect(() => {
 		const id = cardId;
@@ -193,7 +198,10 @@
 						value={boardCard?.list_id ?? details.list_id}
 						editable={false}
 					/>
-					<span>Created {formatDateTime(details.created_at)}</span>
+					<span
+						>Created {formatDateTime(details.created_at)} by {creator?.name ??
+							'Former member'}</span
+					>
 				</div>
 				{#if canEdit}
 					<input
@@ -312,7 +320,7 @@
 										/>
 									{/if}
 									<Badge color={label.color}>{label.name}</Badge>
-									{#if canEdit}
+									{#if canManageBoard}
 										<button
 											type="button"
 											class="icon-btn ml-auto p-1 opacity-0 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400 focus-visible:opacity-100 group-hover:opacity-100"
@@ -324,7 +332,7 @@
 							{/if}
 						{/each}
 					</ul>
-					{#if canEdit}
+					{#if canManageBoard}
 						<form class="mt-2 flex items-center gap-1.5" onsubmit={createLabel}>
 							<input
 								type="color"
@@ -342,7 +350,7 @@
 					{/if}
 				</section>
 
-				{#if canEdit}
+				{#if canManageBoard}
 					<button type="button" class="btn-danger btn-sm w-full" onclick={deleteCard}
 						><Icon name="trash" class="h-3.5 w-3.5" />Delete card</button
 					>

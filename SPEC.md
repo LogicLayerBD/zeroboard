@@ -46,14 +46,22 @@ No Docker. No Postgres. No Redis. Drop it on a $5 VPS and run it.
 - [ ] Create / rename / archive boards inside a workspace
 - [ ] Board-level permissions: Admin, Member, Viewer
 
+Workspace role matrix (board actions):
+- **Viewer** — read-only (boards, cards, comments, attachments)
+- **Member** — create / update cards (title, description, due date, move, assignees,
+  attach/detach labels); add attachments; log time; comment; edit / delete **own**
+  comments only. Cannot change columns, board labels, or delete cards.
+- **Admin** — everything a Member can, plus create / rename / delete / reorder columns,
+  create / update / delete board labels, delete cards, and delete any comment.
+
 
 
 ### Kanban View
 
-- [ ] Create / rename / delete lists (columns)
-- [ ] Create / edit / delete cards
+- [ ] Create / rename / delete lists (columns) — Admin
+- [ ] Create / edit cards (Member+); delete cards (Admin)
 - [ ] Drag-and-drop cards between lists (real-time synced to all open clients)
-- [ ] Drag-and-drop reorder lists
+- [ ] Drag-and-drop reorder lists — Admin
 - [ ] Card quick-add (click + at bottom of list, type, Enter)
 
 
@@ -69,14 +77,15 @@ No Docker. No Postgres. No Redis. Drop it on a $5 VPS and run it.
 ### Card Detail (Modal)
 
 - [ ] Title (editable inline)
+- [ ] Created date + created-by name
 - [ ] Description (Markdown, rendered on view)
 - [ ] Assignees (multi-select from workspace members)
 - [ ] Due date + time picker
-- [ ] Labels (create custom labels with color per board)
+- [ ] Labels (attach/detach: Member+; create/delete board labels: Admin)
 - [ ] File attachments (upload, download, delete) — stored on local disk
 - [ ] Time tracking: log time entries (description + minutes), show total
 - [ ] Activity log (auto-generated: "John moved this card", "Sarah added attachment")
-- [ ] Comments (text only for v1)
+- [ ] Comments (text only for v1); edit/delete own; Admin may delete any
 
 
 
@@ -462,10 +471,10 @@ DELETE /api/boards/:id
 
 ```
 GET    /api/boards/:boardId/lists
-POST   /api/boards/:boardId/lists
-PATCH  /api/lists/:id
-DELETE /api/lists/:id
-PATCH  /api/lists/:id/position
+POST   /api/boards/:boardId/lists      -- Admin
+PATCH  /api/lists/:id                 -- Admin
+DELETE /api/lists/:id                 -- Admin
+PATCH  /api/lists/:id/position        -- Admin
 ```
 
 
@@ -474,14 +483,14 @@ PATCH  /api/lists/:id/position
 
 ```
 GET    /api/lists/:listId/cards
-POST   /api/lists/:listId/cards
+POST   /api/lists/:listId/cards       -- Member+
 GET    /api/cards/:id
-PATCH  /api/cards/:id
-DELETE /api/cards/:id
-PATCH  /api/cards/:id/move       -- change list + position
-POST   /api/cards/:id/assignees
+PATCH  /api/cards/:id                 -- Member+
+DELETE /api/cards/:id                 -- Admin
+PATCH  /api/cards/:id/move            -- Member+; change list + position
+POST   /api/cards/:id/assignees       -- Member+
 DELETE /api/cards/:id/assignees/:userId
-POST   /api/cards/:id/labels
+POST   /api/cards/:id/labels          -- Member+ (attach existing board label)
 DELETE /api/cards/:id/labels/:labelId
 ```
 
@@ -511,9 +520,9 @@ DELETE /api/time-entries/:id
 
 ```
 GET    /api/cards/:id/comments
-POST   /api/cards/:id/comments
-PATCH  /api/comments/:id
-DELETE /api/comments/:id
+POST   /api/cards/:id/comments        -- Member+
+PATCH  /api/comments/:id              -- author only
+DELETE /api/comments/:id              -- author or workspace Admin
 ```
 
 
@@ -522,9 +531,9 @@ DELETE /api/comments/:id
 
 ```
 GET    /api/boards/:boardId/labels
-POST   /api/boards/:boardId/labels
-PATCH  /api/labels/:id
-DELETE /api/labels/:id
+POST   /api/boards/:boardId/labels    -- Admin
+PATCH  /api/labels/:id                -- Admin
+DELETE /api/labels/:id                -- Admin
 ```
 
 

@@ -59,7 +59,7 @@ pub async fn create_list(
     let board_id = parse_id(&id, BOARD_ID_FIELD)?;
     let Json(body) = body?;
     let name = validate_name(&body.name)?;
-    require_board_role(&state, &board_id, &auth_user.id, WorkspaceRole::Member).await?;
+    require_board_role(&state, &board_id, &auth_user.id, WorkspaceRole::Admin).await?;
     let list = lists::create(&state, &board_id, &name).await?;
     Ok((StatusCode::CREATED, Json(list)))
 }
@@ -73,7 +73,7 @@ pub async fn rename_list(
     let list_id = parse_id(&id, LIST_ID_FIELD)?;
     let Json(body) = body?;
     let name = validate_name(&body.name)?;
-    require_list_role(&state, &list_id, &auth_user.id, WorkspaceRole::Member).await?;
+    require_list_role(&state, &list_id, &auth_user.id, WorkspaceRole::Admin).await?;
     Ok(Json(lists::rename(&state, &list_id, &name).await?))
 }
 
@@ -83,7 +83,7 @@ pub async fn delete_list(
     Path(id): Path<String>,
 ) -> Result<impl IntoResponse, AppError> {
     let list_id = parse_id(&id, LIST_ID_FIELD)?;
-    require_list_role(&state, &list_id, &auth_user.id, WorkspaceRole::Member).await?;
+    require_list_role(&state, &list_id, &auth_user.id, WorkspaceRole::Admin).await?;
     lists::delete(&state, &list_id).await?;
     Ok(StatusCode::NO_CONTENT)
 }
@@ -101,7 +101,7 @@ pub async fn reorder_list(
         .as_deref()
         .map(|raw| parse_id(raw, AFTER_ID_FIELD))
         .transpose()?;
-    let list = require_list_role(&state, &list_id, &auth_user.id, WorkspaceRole::Member).await?;
+    let list = require_list_role(&state, &list_id, &auth_user.id, WorkspaceRole::Admin).await?;
     Ok(Json(
         lists::reorder(&state, &list, after_id.as_deref()).await?,
     ))
@@ -153,7 +153,7 @@ mod tests {
     async fn reorder(f: &BoardFixture, list_id: &str, after_id: Value) -> (StatusCode, Value) {
         f.t.patch(
             &format!("/api/lists/{list_id}/position"),
-            &f.member,
+            &f.admin,
             json!({ "after_id": after_id }),
         )
         .await
@@ -164,7 +164,7 @@ mod tests {
         let f = BoardFixture::new().await;
         let uri = format!("/api/boards/{}/lists", f.board_id);
 
-        let (status, todo) = f.t.post(&uri, &f.member, json!({ "name": " Todo " })).await;
+        let (status, todo) = f.t.post(&uri, &f.admin, json!({ "name": " Todo " })).await;
         assert_eq!(status, StatusCode::CREATED);
         assert_eq!(todo["name"], "Todo");
         assert_eq!(todo["board_id"], f.board_id.as_str());
@@ -177,6 +177,10 @@ mod tests {
         );
 
         let name = json!({ "name": "x" });
+        assert_eq!(
+            f.t.post(&uri, &f.member, name.clone()).await.0,
+            StatusCode::FORBIDDEN
+        );
         assert_eq!(
             f.t.post(&uri, &f.viewer, name.clone()).await.0,
             StatusCode::FORBIDDEN
@@ -201,7 +205,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn rename_requires_member_role() {
+    async fn rename_requires_admin_role() {
         let f = BoardFixture::new().await;
         let list = create(&f, &f.board_id, "Old").await;
         let uri = format!("/api/lists/{list}");
@@ -211,10 +215,14 @@ mod tests {
             StatusCode::FORBIDDEN
         );
         assert_eq!(
-            f.t.patch(&uri, &f.member, json!({ "name": "" })).await.0,
+            f.t.patch(&uri, &f.member, json!({ "name": "New" })).await.0,
+            StatusCode::FORBIDDEN
+        );
+        assert_eq!(
+            f.t.patch(&uri, &f.admin, json!({ "name": "" })).await.0,
             StatusCode::BAD_REQUEST
         );
-        let (status, renamed) = f.t.patch(&uri, &f.member, json!({ "name": "New" })).await;
+        let (status, renamed) = f.t.patch(&uri, &f.admin, json!({ "name": "New" })).await;
         assert_eq!(status, StatusCode::OK);
         assert_eq!(renamed["name"], "New");
         assert_eq!(
@@ -307,6 +315,16 @@ mod tests {
         assert_eq!(
             f.t.patch(
                 &format!("/api/lists/{a}/position"),
+                &f.member,
+                json!({ "after_id": null })
+            )
+            .await
+            .0,
+            StatusCode::FORBIDDEN
+        );
+        assert_eq!(
+            f.t.patch(
+                &format!("/api/lists/{a}/position"),
                 &f.viewer,
                 json!({ "after_id": null })
             )
@@ -339,7 +357,8 @@ mod tests {
         let uri = format!("/api/lists/{list}");
 
         assert_eq!(f.t.delete(&uri, &f.viewer).await.0, StatusCode::FORBIDDEN);
-        assert_eq!(f.t.delete(&uri, &f.member).await.0, StatusCode::NO_CONTENT);
+        assert_eq!(f.t.delete(&uri, &f.member).await.0, StatusCode::FORBIDDEN);
+        assert_eq!(f.t.delete(&uri, &f.admin).await.0, StatusCode::NO_CONTENT);
 
         let cards = sqlx::query!(
             r#"SELECT COUNT(*) AS "count!: i64" FROM cards WHERE list_id = $1"#,
@@ -350,7 +369,7 @@ mod tests {
         .unwrap();
         assert_eq!(cards.count, 0);
         assert!(!card_dir.exists());
-        assert_eq!(f.t.delete(&uri, &f.member).await.0, StatusCode::NOT_FOUND);
+        assert_eq!(f.t.delete(&uri, &f.admin).await.0, StatusCode::NOT_FOUND);
 
         f.t.cleanup().await;
     }
