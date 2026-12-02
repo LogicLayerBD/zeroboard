@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import Icon, { type IconName } from '$lib/components/ui/Icon.svelte';
-	import { renderMarkdown } from '$lib/markdown';
+	import Icon, { type IconName } from '#lib/components/ui/Icon.svelte';
+	import { renderMarkdown } from '#lib/markdown';
 
 	type Mode = 'write' | 'preview';
 

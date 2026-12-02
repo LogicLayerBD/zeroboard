@@ -1,9 +1,9 @@
 <script lang="ts">
-	import * as api from '$lib/api';
-	import { formatBytes, formatDateTime } from '$lib/format';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { toastError } from '$lib/stores/toast.store';
-	import type { Attachment } from '$lib/types';
+	import * as api from '#lib/api';
+	import { formatBytes, formatDateTime } from '#lib/format';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { toastError } from '#lib/stores/toast.store';
+	import type { Attachment } from '#lib/types';
 
 	interface Props {
 		cardId: string;

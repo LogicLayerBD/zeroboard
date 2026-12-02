@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { fromDateTimeLocal, toDateTimeLocal } from '$lib/format';
+	import { fromDateTimeLocal, toDateTimeLocal } from '#lib/format';
 
 	interface Props {
 		value: number | null;

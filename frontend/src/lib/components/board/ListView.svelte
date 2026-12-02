@@ -1,19 +1,19 @@
 <script lang="ts">
-	import * as api from '$lib/api';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import Badge from '$lib/components/ui/Badge.svelte';
-	import DatePicker from '$lib/components/ui/DatePicker.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { formatDate } from '$lib/format';
+	import * as api from '#lib/api';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import Badge from '#lib/components/ui/Badge.svelte';
+	import DatePicker from '#lib/components/ui/DatePicker.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { formatDate } from '#lib/format';
 	import {
 		applyCardUpdated,
 		labels,
 		moveCardToList,
 		setCardRelations
-	} from '$lib/stores/board.store';
-	import { toastError } from '$lib/stores/toast.store';
-	import { members } from '$lib/stores/workspace.store';
-	import type { BoardCard, CardChanges, ListWithCards } from '$lib/types';
+	} from '#lib/stores/board.store';
+	import { toastError } from '#lib/stores/toast.store';
+	import { members } from '#lib/stores/workspace.store';
+	import type { BoardCard, CardChanges, ListWithCards } from '#lib/types';
 	import StatusSelect from './StatusSelect.svelte';
 
 	const MAX_TITLE_CHARS = 500;

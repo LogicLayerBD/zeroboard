@@ -1,8 +1,8 @@
 <script lang="ts">
-	import * as api from '$lib/api';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import PasswordInput from '$lib/components/ui/PasswordInput.svelte';
-	import { toastSuccess } from '$lib/stores/toast.store';
+	import * as api from '#lib/api';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import PasswordInput from '#lib/components/ui/PasswordInput.svelte';
+	import { toastSuccess } from '#lib/stores/toast.store';
 
 	/** Mirrors the backend limits so most mistakes are caught before a round trip. */
 	const MIN_PASSWORD_CHARS = 8;

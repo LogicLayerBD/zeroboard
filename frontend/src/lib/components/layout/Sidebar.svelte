@@ -3,11 +3,11 @@
 	import { fade } from 'svelte/transition';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import * as api from '$lib/api';
-	import { accentFor } from '$lib/colors';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { toastError } from '$lib/stores/toast.store';
-	import { sidebarOpen } from '$lib/stores/ui.store';
+	import * as api from '#lib/api';
+	import { accentFor } from '#lib/colors';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { toastError } from '#lib/stores/toast.store';
+	import { sidebarOpen } from '#lib/stores/ui.store';
 	import {
 		boards,
 		currentWorkspace,
@@ -15,7 +15,7 @@
 		myRole,
 		upsertBoard,
 		workspaceId
-	} from '$lib/stores/workspace.store';
+	} from '#lib/stores/workspace.store';
 
 	const BACKDROP_FADE_MS = 150;
 

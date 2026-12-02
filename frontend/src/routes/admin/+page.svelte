@@ -1,11 +1,11 @@
 <script lang="ts">
-	import * as api from '$lib/api';
-	import UsersPanel from '$lib/components/admin/UsersPanel.svelte';
-	import Spinner from '$lib/components/ui/Spinner.svelte';
-	import { formatBytes } from '$lib/format';
-	import { currentUser } from '$lib/stores/auth.store';
-	import { toastError } from '$lib/stores/toast.store';
-	import type { ServerInfo, StorageUsage } from '$lib/types';
+	import * as api from '#lib/api';
+	import UsersPanel from '#lib/components/admin/UsersPanel.svelte';
+	import Spinner from '#lib/components/ui/Spinner.svelte';
+	import { formatBytes } from '#lib/format';
+	import { currentUser } from '#lib/stores/auth.store';
+	import { toastError } from '#lib/stores/toast.store';
+	import type { ServerInfo, StorageUsage } from '#lib/types';
 
 	const SECONDS_PER_MINUTE = 60;
 	const SECONDS_PER_HOUR = 60 * SECONDS_PER_MINUTE;

@@ -4,15 +4,15 @@
 	import { onDestroy, onMount, type Snippet } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { setUnauthorizedHandler } from '$lib/api';
-	import Navbar from '$lib/components/layout/Navbar.svelte';
-	import Spinner from '$lib/components/ui/Spinner.svelte';
-	import Toast from '$lib/components/ui/Toast.svelte';
-	import { authReady, currentUser, endSession, initAuth } from '$lib/stores/auth.store';
-	import { clearNotifications, loadNotifications } from '$lib/stores/notifications.store';
-	import { startThemeSync } from '$lib/stores/theme.store';
-	import { loadWorkspaces, workspaces } from '$lib/stores/workspace.store';
-	import { startRealtime, stopRealtime } from '$lib/ws';
+	import { setUnauthorizedHandler } from '#lib/api';
+	import Navbar from '#lib/components/layout/Navbar.svelte';
+	import Spinner from '#lib/components/ui/Spinner.svelte';
+	import Toast from '#lib/components/ui/Toast.svelte';
+	import { authReady, currentUser, endSession, initAuth } from '#lib/stores/auth.store';
+	import { clearNotifications, loadNotifications } from '#lib/stores/notifications.store';
+	import { startThemeSync } from '#lib/stores/theme.store';
+	import { loadWorkspaces, workspaces } from '#lib/stores/workspace.store';
+	import { startRealtime, stopRealtime } from '#lib/ws';
 
 	const PUBLIC_PATHS = ['/login', '/register'];
 

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import Logo from '$lib/components/ui/Logo.svelte';
-	import ThemeToggle from '$lib/components/ui/ThemeToggle.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import Logo from '#lib/components/ui/Logo.svelte';
+	import ThemeToggle from '#lib/components/ui/ThemeToggle.svelte';
 
 	interface Props {
 		title: string;

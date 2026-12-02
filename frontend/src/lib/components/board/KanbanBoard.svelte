@@ -2,10 +2,10 @@
 	import { flip } from 'svelte/animate';
 	import { get } from 'svelte/store';
 	import { dragHandleZone, TRIGGERS, type DndEvent } from 'svelte-dnd-action';
-	import * as api from '$lib/api';
-	import { columnAccent } from '$lib/colors';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { FLIP_DURATION_MS, fitsBetweenNeighbours, isShadowItem, previousId } from '$lib/dnd';
+	import * as api from '#lib/api';
+	import { columnAccent } from '#lib/colors';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { FLIP_DURATION_MS, fitsBetweenNeighbours, isShadowItem, previousId } from '#lib/dnd';
 	import {
 		applyListCreated,
 		applyListReordered,
@@ -13,9 +13,9 @@
 		persistCardMove,
 		reloadBoard,
 		setLists
-	} from '$lib/stores/board.store';
-	import { toastError } from '$lib/stores/toast.store';
-	import type { BoardCard, ListWithCards } from '$lib/types';
+	} from '#lib/stores/board.store';
+	import { toastError } from '#lib/stores/toast.store';
+	import type { BoardCard, ListWithCards } from '#lib/types';
 	import KanbanList from './KanbanList.svelte';
 
 	const MAX_NAME_CHARS = 255;

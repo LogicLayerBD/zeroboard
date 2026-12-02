@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onDestroy, type Snippet } from 'svelte';
 	import { page } from '$app/state';
-	import Sidebar from '$lib/components/layout/Sidebar.svelte';
-	import { closeWorkspace, openWorkspace } from '$lib/stores/workspace.store';
+	import Sidebar from '#lib/components/layout/Sidebar.svelte';
+	import { closeWorkspace, openWorkspace } from '#lib/stores/workspace.store';
 
 	interface Props {
 		children: Snippet;

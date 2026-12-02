@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import * as api from '$lib/api';
-	import { accentFor } from '$lib/colors';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import Spinner from '$lib/components/ui/Spinner.svelte';
-	import { formatDate } from '$lib/format';
-	import { currentUser } from '$lib/stores/auth.store';
-	import { toastError, toastSuccess } from '$lib/stores/toast.store';
+	import * as api from '#lib/api';
+	import { accentFor } from '#lib/colors';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import Spinner from '#lib/components/ui/Spinner.svelte';
+	import { formatDate } from '#lib/format';
+	import { currentUser } from '#lib/stores/auth.store';
+	import { toastError, toastSuccess } from '#lib/stores/toast.store';
 	import {
 		boards,
 		currentWorkspace,
@@ -18,8 +18,8 @@
 		upsertMember,
 		upsertWorkspace,
 		workspaceLoading
-	} from '$lib/stores/workspace.store';
-	import type { InviteCandidate, Member, WorkspaceRole } from '$lib/types';
+	} from '#lib/stores/workspace.store';
+	import type { InviteCandidate, Member, WorkspaceRole } from '#lib/types';
 
 	const MAX_NAME_CHARS = 255;
 	const MAX_EMAIL_LEN = 254;

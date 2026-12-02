@@ -2,26 +2,26 @@
 	import { onDestroy, onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import * as api from '$lib/api';
-	import KanbanBoard from '$lib/components/board/KanbanBoard.svelte';
-	import ListView from '$lib/components/board/ListView.svelte';
-	import CardModal from '$lib/components/card/CardModal.svelte';
-	import { accentFor } from '$lib/colors';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import Icon, { type IconName } from '$lib/components/ui/Icon.svelte';
-	import Spinner from '$lib/components/ui/Spinner.svelte';
-	import { board, boardLoading, closeBoard, loadBoard } from '$lib/stores/board.store';
-	import { toastError } from '$lib/stores/toast.store';
+	import * as api from '#lib/api';
+	import KanbanBoard from '#lib/components/board/KanbanBoard.svelte';
+	import ListView from '#lib/components/board/ListView.svelte';
+	import CardModal from '#lib/components/card/CardModal.svelte';
+	import { accentFor } from '#lib/colors';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import Icon, { type IconName } from '#lib/components/ui/Icon.svelte';
+	import Spinner from '#lib/components/ui/Spinner.svelte';
+	import { board, boardLoading, closeBoard, loadBoard } from '#lib/stores/board.store';
+	import { toastError } from '#lib/stores/toast.store';
 	import {
 		hasRole,
 		members,
 		myRole,
 		removeBoardLocally,
 		upsertBoard
-	} from '$lib/stores/workspace.store';
-	import { cardDensity, setCardDensity } from '$lib/stores/ui.store';
-	import { activeUsers } from '$lib/stores/ws.store';
-	import { joinBoard, leaveBoard, setBoardAccessLostHandler } from '$lib/ws';
+	} from '#lib/stores/workspace.store';
+	import { cardDensity, setCardDensity } from '#lib/stores/ui.store';
+	import { activeUsers } from '#lib/stores/ws.store';
+	import { joinBoard, leaveBoard, setBoardAccessLostHandler } from '#lib/ws';
 
 	const MAX_NAME_CHARS = 255;
 	const CARD_QUERY_PARAM = 'card';
@@ -68,13 +68,12 @@
 
 	function openCard(cardId: string) {
 		void goto(`${boardPath()}?${CARD_QUERY_PARAM}=${encodeURIComponent(cardId)}`, {
-			noScroll: true,
-			keepFocus: true
+			reset: false
 		});
 	}
 
 	function closeCard() {
-		void goto(boardPath(), { noScroll: true, keepFocus: true });
+		void goto(boardPath(), { reset: false });
 	}
 
 	function startRename() {

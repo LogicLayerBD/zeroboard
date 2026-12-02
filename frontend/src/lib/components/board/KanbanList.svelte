@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { flip } from 'svelte/animate';
 	import { dndzone, dragHandle, TRIGGERS, type DndEvent } from 'svelte-dnd-action';
-	import * as api from '$lib/api';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { FLIP_DURATION_MS, isShadowItem } from '$lib/dnd';
+	import * as api from '#lib/api';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { FLIP_DURATION_MS, isShadowItem } from '#lib/dnd';
 	import {
 		applyCardCreated,
 		applyListDeleted,
 		applyListUpdated,
 		setListCards
-	} from '$lib/stores/board.store';
-	import { toastError } from '$lib/stores/toast.store';
-	import type { BoardCard, ListWithCards } from '$lib/types';
+	} from '#lib/stores/board.store';
+	import { toastError } from '#lib/stores/toast.store';
+	import type { BoardCard, ListWithCards } from '#lib/types';
 	import KanbanCard from './KanbanCard.svelte';
 
 	const MAX_NAME_CHARS = 255;

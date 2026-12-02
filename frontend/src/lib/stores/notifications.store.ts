@@ -1,6 +1,6 @@
 import { derived, writable } from 'svelte/store';
-import * as api from '$lib/api';
-import type { Notification, NotificationPayload } from '$lib/types';
+import * as api from '#lib/api';
+import type { Notification, NotificationPayload } from '#lib/types';
 import { toastError } from './toast.store';
 
 export const notifications = writable<Notification[]>([]);

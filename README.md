@@ -232,7 +232,7 @@ For a database-only snapshot, the binary also supports `zeroboard backup --outpu
 ## Building from Source
 
 ```bash
-# Requirements: Rust 1.75+, Node.js 20+
+# Requirements: Rust 1.75+, Node.js 22.17+
 git clone https://github.com/LogicLayerBD/zeroboard
 cd zeroboard
 make setup

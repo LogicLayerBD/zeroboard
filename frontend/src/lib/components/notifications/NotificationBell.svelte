@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import * as api from '$lib/api';
-	import { formatDateTime } from '$lib/format';
-	import Icon from '$lib/components/ui/Icon.svelte';
+	import * as api from '#lib/api';
+	import { formatDateTime } from '#lib/format';
+	import Icon from '#lib/components/ui/Icon.svelte';
 	import {
 		markAllRead,
 		markRead,
 		notifications,
 		parsePayload,
 		unreadCount
-	} from '$lib/stores/notifications.store';
-	import { toastError } from '$lib/stores/toast.store';
-	import type { Notification } from '$lib/types';
+	} from '#lib/stores/notifications.store';
+	import { toastError } from '#lib/stores/toast.store';
+	import type { Notification } from '#lib/types';
 
 	const MAX_BADGE_COUNT = 9;
 

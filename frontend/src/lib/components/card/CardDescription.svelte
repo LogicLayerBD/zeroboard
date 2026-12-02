@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { renderMarkdown } from '$lib/markdown';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import MarkdownEditor from '$lib/components/ui/MarkdownEditor.svelte';
+	import { renderMarkdown } from '#lib/markdown';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import MarkdownEditor from '#lib/components/ui/MarkdownEditor.svelte';
 
 	const MAX_DESCRIPTION_CHARS = 50_000;
 

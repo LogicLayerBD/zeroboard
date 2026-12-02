@@ -1,12 +1,12 @@
 <script lang="ts">
-	import * as api from '$lib/api';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import Badge from '$lib/components/ui/Badge.svelte';
-	import DatePicker from '$lib/components/ui/DatePicker.svelte';
-	import Icon, { type IconName } from '$lib/components/ui/Icon.svelte';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import Spinner from '$lib/components/ui/Spinner.svelte';
-	import { formatDateTime } from '$lib/format';
+	import * as api from '#lib/api';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import Badge from '#lib/components/ui/Badge.svelte';
+	import DatePicker from '#lib/components/ui/DatePicker.svelte';
+	import Icon, { type IconName } from '#lib/components/ui/Icon.svelte';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import Spinner from '#lib/components/ui/Spinner.svelte';
+	import { formatDateTime } from '#lib/format';
 	import {
 		addLabelLocally,
 		applyCardDeleted,
@@ -16,11 +16,11 @@
 		moveCardToList,
 		removeLabelLocally,
 		setCardRelations
-	} from '$lib/stores/board.store';
-	import { toastError } from '$lib/stores/toast.store';
-	import { members } from '$lib/stores/workspace.store';
-	import type { CardChanges, CardDetails, Label } from '$lib/types';
-	import StatusSelect from '$lib/components/board/StatusSelect.svelte';
+	} from '#lib/stores/board.store';
+	import { toastError } from '#lib/stores/toast.store';
+	import { members } from '#lib/stores/workspace.store';
+	import type { CardChanges, CardDetails, Label } from '#lib/types';
+	import StatusSelect from '#lib/components/board/StatusSelect.svelte';
 	import CardActivity from './CardActivity.svelte';
 	import CardAttachments from './CardAttachments.svelte';
 	import CardDescription from './CardDescription.svelte';

@@ -1,12 +1,12 @@
 <script lang="ts">
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import Badge from '$lib/components/ui/Badge.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { formatDate, isOverdue } from '$lib/format';
-	import { markdownToPlainText } from '$lib/markdown';
-	import { labels } from '$lib/stores/board.store';
-	import { members } from '$lib/stores/workspace.store';
-	import type { BoardCard } from '$lib/types';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import Badge from '#lib/components/ui/Badge.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { formatDate, isOverdue } from '#lib/format';
+	import { markdownToPlainText } from '#lib/markdown';
+	import { labels } from '#lib/stores/board.store';
+	import { members } from '#lib/stores/workspace.store';
+	import type { BoardCard } from '#lib/types';
 
 	interface Props {
 		card: BoardCard;

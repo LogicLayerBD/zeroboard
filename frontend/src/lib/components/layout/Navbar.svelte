@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import Logo from '$lib/components/ui/Logo.svelte';
-	import ThemeToggle from '$lib/components/ui/ThemeToggle.svelte';
-	import NotificationBell from '$lib/components/notifications/NotificationBell.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import Logo from '#lib/components/ui/Logo.svelte';
+	import ThemeToggle from '#lib/components/ui/ThemeToggle.svelte';
+	import NotificationBell from '#lib/components/notifications/NotificationBell.svelte';
 	import ChangePasswordModal from './ChangePasswordModal.svelte';
-	import { currentUser, signOut } from '$lib/stores/auth.store';
-	import { sidebarOpen } from '$lib/stores/ui.store';
-	import { workspaceId, workspaces } from '$lib/stores/workspace.store';
-	import { connectionState } from '$lib/stores/ws.store';
+	import { currentUser, signOut } from '#lib/stores/auth.store';
+	import { sidebarOpen } from '#lib/stores/ui.store';
+	import { workspaceId, workspaces } from '#lib/stores/workspace.store';
+	import { connectionState } from '#lib/stores/ws.store';
 
 	async function switchWorkspace(id: string) {
 		await goto(id ? `/${encodeURIComponent(id)}` : '/');

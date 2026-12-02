@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import * as api from '$lib/api';
-	import AuthCard from '$lib/components/layout/AuthCard.svelte';
-	import PasswordInput from '$lib/components/ui/PasswordInput.svelte';
-	import { signIn } from '$lib/stores/auth.store';
+	import * as api from '#lib/api';
+	import AuthCard from '#lib/components/layout/AuthCard.svelte';
+	import PasswordInput from '#lib/components/ui/PasswordInput.svelte';
+	import { signIn } from '#lib/stores/auth.store';
 
 	/** Mirrors the backend limits so most mistakes are caught before a round trip. */
 	const MIN_PASSWORD_CHARS = 8;

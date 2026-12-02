@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { ApiError, errorMessage, registrationOpen } from '$lib/api';
-	import AuthCard from '$lib/components/layout/AuthCard.svelte';
-	import PasswordInput from '$lib/components/ui/PasswordInput.svelte';
-	import { signIn } from '$lib/stores/auth.store';
+	import { ApiError, errorMessage, registrationOpen } from '#lib/api';
+	import AuthCard from '#lib/components/layout/AuthCard.svelte';
+	import PasswordInput from '#lib/components/ui/PasswordInput.svelte';
+	import { signIn } from '#lib/stores/auth.store';
 
 	let email = $state('');
 	let password = $state('');

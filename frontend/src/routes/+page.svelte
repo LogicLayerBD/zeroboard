@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import * as api from '$lib/api';
-	import { accentFor } from '$lib/colors';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { currentUser } from '$lib/stores/auth.store';
-	import { toastError } from '$lib/stores/toast.store';
-	import { upsertWorkspace, workspaces } from '$lib/stores/workspace.store';
+	import * as api from '#lib/api';
+	import { accentFor } from '#lib/colors';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { currentUser } from '#lib/stores/auth.store';
+	import { toastError } from '#lib/stores/toast.store';
+	import { upsertWorkspace, workspaces } from '#lib/stores/workspace.store';
 
 	const MAX_NAME_CHARS = 255;
 

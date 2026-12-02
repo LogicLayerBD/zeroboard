@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { dismissToast, toasts } from '$lib/stores/toast.store';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { dismissToast, toasts } from '#lib/stores/toast.store';
 
 	const TOAST_ENTER_OFFSET_PX = 16;
 	const TOAST_ENTER_MS = 180;

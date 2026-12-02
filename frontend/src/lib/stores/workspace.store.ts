@@ -1,6 +1,6 @@
 import { derived, get, writable } from 'svelte/store';
-import * as api from '$lib/api';
-import type { Board, Member, Workspace, WorkspaceRole } from '$lib/types';
+import * as api from '#lib/api';
+import type { Board, Member, Workspace, WorkspaceRole } from '#lib/types';
 import { currentUser } from './auth.store';
 import { toastError } from './toast.store';
 

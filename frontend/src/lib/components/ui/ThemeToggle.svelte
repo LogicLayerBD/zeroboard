@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Icon, { type IconName } from '$lib/components/ui/Icon.svelte';
-	import { setTheme, themePreference, type ThemePreference } from '$lib/stores/theme.store';
+	import Icon, { type IconName } from '#lib/components/ui/Icon.svelte';
+	import { setTheme, themePreference, type ThemePreference } from '#lib/stores/theme.store';
 
 	const NEXT: Record<ThemePreference, ThemePreference> = {
 		system: 'light',

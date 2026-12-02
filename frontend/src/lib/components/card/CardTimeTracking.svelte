@@ -1,11 +1,11 @@
 <script lang="ts">
-	import * as api from '$lib/api';
-	import { formatDateTime, formatMinutes } from '$lib/format';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { currentUser } from '$lib/stores/auth.store';
-	import { toastError } from '$lib/stores/toast.store';
-	import { members, myRole } from '$lib/stores/workspace.store';
-	import type { TimeEntry } from '$lib/types';
+	import * as api from '#lib/api';
+	import { formatDateTime, formatMinutes } from '#lib/format';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { currentUser } from '#lib/stores/auth.store';
+	import { toastError } from '#lib/stores/toast.store';
+	import { members, myRole } from '#lib/stores/workspace.store';
+	import type { TimeEntry } from '#lib/types';
 
 	/** Mirrors the backend's accepted range for one entry (1 minute to 24 hours). */
 	const MIN_MINUTES = 1;

@@ -1,7 +1,7 @@
 import { get, writable } from 'svelte/store';
-import * as api from '$lib/api';
-import { previousId } from '$lib/dnd';
-import type { BoardCard, BoardDetails, Card, Label, List, ListWithCards } from '$lib/types';
+import * as api from '#lib/api';
+import { previousId } from '#lib/dnd';
+import type { BoardCard, BoardDetails, Card, Label, List, ListWithCards } from '#lib/types';
 import { toastError } from './toast.store';
 
 export const board = writable<BoardDetails | null>(null);

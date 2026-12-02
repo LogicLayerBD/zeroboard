@@ -1,14 +1,14 @@
 <script lang="ts">
-	import * as api from '$lib/api';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import MarkdownEditor from '$lib/components/ui/MarkdownEditor.svelte';
-	import { formatDateTime } from '$lib/format';
-	import { renderMarkdown } from '$lib/markdown';
-	import { currentUser } from '$lib/stores/auth.store';
-	import { toastError } from '$lib/stores/toast.store';
-	import { members, myRole } from '$lib/stores/workspace.store';
-	import type { Comment } from '$lib/types';
+	import * as api from '#lib/api';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import MarkdownEditor from '#lib/components/ui/MarkdownEditor.svelte';
+	import { formatDateTime } from '#lib/format';
+	import { renderMarkdown } from '#lib/markdown';
+	import { currentUser } from '#lib/stores/auth.store';
+	import { toastError } from '#lib/stores/toast.store';
+	import { members, myRole } from '#lib/stores/workspace.store';
+	import type { Comment } from '#lib/types';
 
 	const MAX_BODY_CHARS = 10_000;
 	const FORMER_MEMBER_COLOR = '#94a3b8';

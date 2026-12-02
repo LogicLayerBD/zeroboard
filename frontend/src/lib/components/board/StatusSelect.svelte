@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { columnAccent } from '$lib/colors';
-	import Icon from '$lib/components/ui/Icon.svelte';
+	import { columnAccent } from '#lib/colors';
+	import Icon from '#lib/components/ui/Icon.svelte';
 
 	interface Props {
 		/** Board columns in display order; position decides the colour. */

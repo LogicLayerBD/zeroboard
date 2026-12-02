@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store';
-import * as api from '$lib/api';
-import type { User } from '$lib/types';
+import * as api from '#lib/api';
+import type { User } from '#lib/types';
 
 export const currentUser = writable<User | null>(null);
 /** False until the initial session check finishes; guards must wait for it. */

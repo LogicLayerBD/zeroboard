@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store';
-import { errorMessage } from '$lib/api';
+import { errorMessage } from '#lib/api';
 
 const TOAST_DURATION_MS = 4000;
 
