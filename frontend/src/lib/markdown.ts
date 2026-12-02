@@ -3,12 +3,25 @@
 // only tags emitted are the fixed ones below, and links are limited to safe schemes.
 
 const SAFE_LINK = /^(https?:\/\/|mailto:)/i;
+/** Card descriptions sit under the card title, so Markdown `#`…`######` map to h3…h6. */
 const HEADING_TAGS: Record<number, string> = {
 	1: '<h3 class="mt-3 mb-1 text-lg font-semibold">',
 	2: '<h4 class="mt-3 mb-1 text-base font-semibold">',
-	3: '<h5 class="mt-2 mb-1 text-sm font-semibold">'
+	3: '<h5 class="mt-2 mb-1 text-sm font-semibold">',
+	4: '<h6 class="mt-2 mb-1 text-sm font-semibold">',
+	5: '<h6 class="mt-2 mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">',
+	6: '<h6 class="mt-2 mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">'
 };
-const HEADING_CLOSE: Record<number, string> = { 1: '</h3>', 2: '</h4>', 3: '</h5>' };
+const HEADING_CLOSE: Record<number, string> = {
+	1: '</h3>',
+	2: '</h4>',
+	3: '</h5>',
+	4: '</h6>',
+	5: '</h6>',
+	6: '</h6>'
+};
+/** CommonMark thematic break: three or more `-`, `*`, or `_` on their own line. */
+const HORIZONTAL_RULE = /^\s*([-*_])(?:\s*\1){2,}\s*$/;
 
 function escapeHtml(text: string): string {
 	return text
@@ -50,6 +63,7 @@ export function markdownToPlainText(source: string): string {
 		.map((line) =>
 			line
 				.replace(/^\s*#{1,6}\s+/, '')
+				.replace(/^\s*([-*_])(?:\s*\1){2,}\s*$/, '')
 				.replace(/^\s*(?:[-*]|\d+\.)\s+/, '')
 				.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1')
 				.replace(/`([^`]+)`/g, '$1')
@@ -109,7 +123,8 @@ export function renderMarkdown(source: string): string {
 			continue;
 		}
 
-		const heading = /^(#{1,3})\s+(.*)$/.exec(line);
+		const heading = /^(#{1,6})\s+(.*)$/.exec(line);
+		const rule = HORIZONTAL_RULE.exec(line);
 		const bullet = /^\s*[-*]\s+(.*)$/.exec(line);
 		const numbered = /^\s*\d+\.\s+(.*)$/.exec(line);
 		if (heading) {
@@ -117,6 +132,10 @@ export function renderMarkdown(source: string): string {
 			closeList();
 			const level = heading[1].length;
 			out.push(`${HEADING_TAGS[level]}${renderInline(heading[2])}${HEADING_CLOSE[level]}`);
+		} else if (rule) {
+			flushParagraph();
+			closeList();
+			out.push('<hr class="my-3 border-slate-200 dark:border-slate-700" />');
 		} else if (bullet || numbered) {
 			flushParagraph();
 			openList(bullet ? 'ul' : 'ol');

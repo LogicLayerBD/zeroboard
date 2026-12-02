@@ -78,14 +78,14 @@ Workspace role matrix (board actions):
 
 - [ ] Title (editable inline)
 - [ ] Created date + created-by name
-- [ ] Description (Markdown, rendered on view)
+- [ ] Description (Markdown editor with toolbar + Write/Preview; rendered on view)
 - [ ] Assignees (multi-select from workspace members)
 - [ ] Due date + time picker
 - [ ] Labels (attach/detach: Member+; create/delete board labels: Admin)
 - [ ] File attachments (upload, download, delete) — stored on local disk
 - [ ] Time tracking: log time entries (description + minutes), show total
 - [ ] Activity log (auto-generated: "John moved this card", "Sarah added attachment")
-- [ ] Comments (text only for v1); edit/delete own; Admin may delete any
+- [ ] Comments (Markdown editor + rendered view); edit/delete own; Admin may delete any
 
 
 

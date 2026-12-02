@@ -2,7 +2,9 @@
 	import * as api from '$lib/api';
 	import Avatar from '$lib/components/ui/Avatar.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
+	import MarkdownEditor from '$lib/components/ui/MarkdownEditor.svelte';
 	import { formatDateTime } from '$lib/format';
+	import { renderMarkdown } from '$lib/markdown';
 	import { currentUser } from '$lib/stores/auth.store';
 	import { toastError } from '$lib/stores/toast.store';
 	import { members, myRole } from '$lib/stores/workspace.store';
@@ -93,12 +95,9 @@
 						{/if}
 					</div>
 					{#if editingId === comment.id}
-						<textarea
-							class="input mt-1 w-full"
-							rows="3"
-							maxlength={MAX_BODY_CHARS}
-							bind:value={editDraft}
-						></textarea>
+						<div class="mt-1">
+							<MarkdownEditor bind:value={editDraft} rows={3} maxlength={MAX_BODY_CHARS} autofocus />
+						</div>
 						<div class="mt-2 flex gap-2">
 							<button
 								type="button"
@@ -112,11 +111,12 @@
 							>
 						</div>
 					{:else}
-						<p
-							class="mt-1 whitespace-pre-wrap break-words rounded-xl rounded-tl-sm bg-slate-50 dark:bg-slate-800/50 px-3.5 py-2.5 text-sm text-slate-700 dark:text-slate-200 ring-1 ring-inset ring-slate-100 dark:ring-slate-800"
+						<!-- renderMarkdown escapes all input before formatting. -->
+						<div
+							class="mt-1 break-words rounded-xl rounded-tl-sm bg-slate-50 dark:bg-slate-800/50 px-3.5 py-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200 ring-1 ring-inset ring-slate-100 dark:ring-slate-800"
 						>
-							{comment.body}
-						</p>
+							{@html renderMarkdown(comment.body)}
+						</div>
 						<div class="mt-1 flex gap-3 px-1 text-xs font-medium">
 							{#if canEdit && comment.user_id === $currentUser?.id}
 								<button
@@ -146,13 +146,13 @@
 				<Avatar name={$currentUser.name} color={$currentUser.avatar_color} size="sm" />
 			{/if}
 			<div class="flex-1">
-				<textarea
-					class="input w-full"
-					rows="2"
-					placeholder="Write a comment…"
-					maxlength={MAX_BODY_CHARS}
+				<MarkdownEditor
 					bind:value={body}
-				></textarea>
+					rows={3}
+					maxlength={MAX_BODY_CHARS}
+					placeholder="Write a comment… Markdown supported"
+					disabled={saving}
+				/>
 				<button
 					type="submit"
 					class="btn-primary btn-sm mt-2"

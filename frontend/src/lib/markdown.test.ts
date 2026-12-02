@@ -30,4 +30,20 @@ describe('renderMarkdown', () => {
 	it('refuses javascript: links', () => {
 		expect(renderMarkdown('[x](javascript:alert(1))')).not.toContain('href=');
 	});
+
+	it('renders #### headings and thematic breaks', () => {
+		const html = renderMarkdown('#### Details\n\n-------------------\n\nBody');
+		expect(html).toContain('<h6');
+		expect(html).toContain('Details');
+		expect(html).toContain('<hr');
+		expect(html).toContain('Body');
+		expect(html).not.toContain('####');
+		expect(html).not.toContain('-------------------');
+	});
+});
+
+describe('markdownToPlainText thematic breaks', () => {
+	it('drops horizontal rules from previews', () => {
+		expect(markdownToPlainText('#### Details\n-------------------\nBody')).toBe('Details\nBody');
+	});
 });

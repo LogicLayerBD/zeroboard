@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { renderMarkdown } from '$lib/markdown';
 	import Icon from '$lib/components/ui/Icon.svelte';
+	import MarkdownEditor from '$lib/components/ui/MarkdownEditor.svelte';
 
 	const MAX_DESCRIPTION_CHARS = 50_000;
 
@@ -49,12 +50,7 @@
 		{/if}
 	</div>
 	{#if editing}
-		<textarea
-			class="input h-48 w-full font-mono"
-			placeholder="Supports **bold**, *italic*, `code`, lists, # headings and [links](https://…)"
-			maxlength={MAX_DESCRIPTION_CHARS}
-			bind:value={draft}
-		></textarea>
+		<MarkdownEditor bind:value={draft} tall maxlength={MAX_DESCRIPTION_CHARS} autofocus />
 		<div class="mt-2 flex gap-2">
 			<button
 				type="button"
