@@ -4,6 +4,18 @@ All notable changes to ZeroBoard are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Frontend toolchain: SvelteKit 3, Vite 8, Vitest 5, TypeScript 6 (build requires Node.js 22.17+)
+- Workspace roles: Members manage cards and own comments; Admins manage columns, board labels, and card deletion
+- Card description and comments use a Markdown editor (toolbar + Write/Preview); comments render as Markdown
+- Markdown renderer supports `####`–`######` headings and thematic breaks (`---`)
+- Card detail shows created-by next to the created date
+
+### Docs
+- README oriented around private/from-source installs; release binary documented as optional after publishing
+
 ## [1.0.0] - 2026-10-06
 
 Real-time Kanban + List project management for small teams.

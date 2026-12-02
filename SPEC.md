@@ -14,7 +14,7 @@ No Docker. No Postgres. No Redis. Drop it on a $5 VPS and run it.
 | Layer        | Choice                         | Reason                                            |
 | ------------ | ------------------------------ | ------------------------------------------------- |
 | Backend      | Rust + Axum + Tokio            | Performance, single binary                        |
-| Frontend     | Svelte 5 + Vite                | Compiles to tiny static files, embedded in binary |
+| Frontend     | Svelte 5 + SvelteKit 3 + Vite 8 | Static adapter; `#lib` imports; Node 22.17+ to build |
 | Real-time    | WebSockets (tokio-tungstenite) | Card sync, cursor presence                        |
 | Database     | SQLite (sqlx + WAL mode)       | Zero-infra, file-based                            |
 | Embedding    | rust-embed                     | Bakes frontend into binary                        |
